@@ -273,6 +273,19 @@ describe("assumeRoleWithSamlLogin retry logic", () => {
       expect(pingFederateSamlSource.fetch).toHaveBeenCalledTimes(2);
     });
 
+    it("finds a role by its name without its IAM path", async () => {
+      mockFederation({ type: "okta", app: "0oa1234567890abcdefg" });
+
+      await assumeRoleWithSamlLogin(mockAuthn, { role: "Admin" }, false);
+
+      expect(assumeRoleWithSaml).toHaveBeenCalledWith(
+        expect.objectContaining({
+          role: "admin/Admin",
+          saml: { providerName: "P0Federation-prod", response: "base64-saml" },
+        })
+      );
+    });
+
     it("refuses a PingOne federation", async () => {
       mockFederation({ type: "pingone", app: "app-id" });
 

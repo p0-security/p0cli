@@ -139,18 +139,23 @@ export const assumeRoleWithSamlLogin = async (
             account,
             samlResponse
           );
-          if (!roles.includes(args.role)) {
+          // A role name is unique in an account, so a name without its IAM
+          // path finds one role.
+          const role = roles.find(
+            (r) => r === args.role || r.endsWith(`/${args.role}`)
+          );
+          if (!role) {
             throw `Role ${args.role} not available. Available roles:\n${roles.map((r) => `  ${r}`).join("\n")}`;
           }
           return await assumeRoleWithSaml({
             account,
             partition,
-            role: args.role,
+            role,
             saml: {
               providerName:
                 config.login.type === "federated"
                   ? config.login.provider.identityProvider
-                  : samlProviders[args.role]!,
+                  : samlProviders[role]!,
               response: samlResponse,
             },
           });
