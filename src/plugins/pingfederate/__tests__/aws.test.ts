@@ -10,6 +10,7 @@ You should have received a copy of the GNU General Public License along with @p0
 **/
 import { withRedirectServer } from "../../../common/auth/server";
 import { fetchIntegrationConfig } from "../../../drivers/api";
+import { print2 } from "../../../drivers/stdio";
 import { Authn } from "../../../types/identity";
 import { osSafeOpen } from "../../../util";
 import { pingFederateSamlSource } from "../aws";
@@ -74,6 +75,13 @@ describe("pingFederateSamlSource", () => {
     const nonce = url.searchParams.get("TargetResource")!;
     expect(options.accepts!({ RelayState: nonce })).toBe(true);
     expect(options.accepts!({ RelayState: "other" })).toBe(false);
+  });
+
+  it("prints the sign-in URL when it opens a browser", async () => {
+    await signIn({ SAMLResponse: samlFor("alice@example.com") });
+
+    const url = vi.mocked(osSafeOpen).mock.calls[0]![0];
+    expect(vi.mocked(print2).mock.calls.flat().join("\n")).toContain(url);
   });
 
   it("refuses a response for another user", async () => {
