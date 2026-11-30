@@ -74,6 +74,9 @@ const fetchPingFederateSamlForAws = async (
       try {
         await osSafeOpen(url);
         print2("Sign in to PingFederate in the opened browser window.");
+        print2(
+          `If no browser opened, visit this URL in a browser on this machine:\n  ${url}`
+        );
       } catch {
         print2(`Visit this URL to sign in to PingFederate:\n  ${url}`);
       }
