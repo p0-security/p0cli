@@ -59,7 +59,11 @@ export type AwsIamFederationLogin = {
   federation: string;
 };
 
-export type FederationProviderType = "okta" | "pingfederate" | "pingone";
+export type FederationProviderType =
+  | "entra"
+  | "okta"
+  | "pingfederate"
+  | "pingone";
 
 /** Gets SAML responses for AWS from an identity provider's app */
 export type SamlSource = {
@@ -127,6 +131,7 @@ type AwsIamFederationPoolSpec = PermissionSpec<
 
 /** The integration that holds each provider's federation apps */
 export const FEDERATION_PROVIDER_INTEGRATIONS = {
+  entra: "entra-id-aws-iam-federation",
   okta: "okta-aws-iam-federation",
   pingfederate: "pingfederate-aws-iam-federation",
   pingone: "pingone-aws-iam-federation",

@@ -13,6 +13,7 @@ import { samlAttributeValues } from "../../common/saml";
 import { fetchIntegrationConfig } from "../../drivers/api";
 import { cached } from "../../drivers/auth";
 import { Authn } from "../../types/identity";
+import { entraSamlSource } from "../entra/aws";
 import { oktaSamlSource } from "../okta/aws";
 import { pingFederateSamlSource } from "../pingfederate/aws";
 import { assumeRoleWithSaml } from "./assumeRole";
@@ -77,6 +78,7 @@ const isFederatedLogin = (
   config.login?.type === "aws-iam-federation";
 
 const samlSources: Record<FederationProviderType, SamlSource | undefined> = {
+  entra: entraSamlSource,
   okta: oktaSamlSource,
   pingfederate: pingFederateSamlSource,
   pingone: undefined,
