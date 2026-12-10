@@ -16,6 +16,7 @@ import { emailPasswordLogin } from "./email/login";
 import { googleLogin } from "./google/login";
 import { oktaLogin } from "./okta/login";
 import { pingLogin } from "./ping/login";
+import { pingFederateLogin } from "./pingfederate/login";
 
 const loginPlugins = [
   "google",
@@ -26,6 +27,7 @@ const loginPlugins = [
   "azure-oidc",
   "google-oidc",
   "aws-oidc",
+  "pingfederate",
 ] as const;
 
 export type LoginPluginType = (typeof loginPlugins)[number];
@@ -37,6 +39,7 @@ export const pluginLoginMap: Record<
   google: googleLogin,
   okta: oktaLogin,
   ping: pingLogin,
+  pingfederate: pingFederateLogin,
   "google-oidc": googleLogin,
   "oidc-pkce": async (org) => {
     const providerType = getProviderType(org);
