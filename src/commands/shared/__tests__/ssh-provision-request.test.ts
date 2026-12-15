@@ -135,4 +135,50 @@ describe("provisionRequest", () => {
       expect(mockInnerRequest).not.toHaveBeenCalled();
     }
   );
+
+  describe("when P0 returns an access bundle", () => {
+    const session = {
+      type: "ssh",
+      access: "session",
+      permission: { provider: "gcloud", destination: "my-instance" },
+      generated: { linuxUserName: "user" },
+    };
+    const bundleResponse = (...delegates: object[]) => ({
+      ...MOCK_RESPONSE,
+      isPreexisting: true,
+      request: {
+        ...MOCK_RESPONSE.request,
+        type: "bundle",
+        permission: { bundleId: "b" },
+        delegation: delegates.map((request) => ({ key: "ssh", request })),
+      },
+    });
+
+    it("should use the SSH session delegate as the provisioned request", async () => {
+      mockInnerRequest.mockResolvedValue(
+        bundleResponse(
+          { ...session, permission: { destination: "other" } },
+          session
+        )
+      );
+
+      const result = await provisionRequest(mockAuthn, baseArgs, "my-instance");
+
+      expect(result?.requestId).toBe("request-123");
+      expect(result?.provisionedRequest).toMatchObject({
+        type: "ssh",
+        status: "DONE",
+        permission: session.permission,
+        generated: session.generated,
+      });
+    });
+
+    it("should fail when the bundle has no matching SSH session", async () => {
+      mockInnerRequest.mockResolvedValue(bundleResponse());
+
+      await expect(
+        provisionRequest(mockAuthn, baseArgs, "my-instance")
+      ).rejects.toMatch(/no SSH access/);
+    });
+  });
 });

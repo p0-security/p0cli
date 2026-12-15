@@ -247,10 +247,41 @@ export const provisionRequest = async (
 
   return {
     requestId: id,
-    provisionedRequest: response.request,
+    provisionedRequest: toSshRequest(response.request, destination),
     publicKey,
     privateKey,
   };
+};
+
+type RequestWithDelegates = {
+  type: string;
+  delegation?: {
+    request: { type?: string; access?: string; permission?: any };
+  }[];
+};
+
+/** Returns the SSH session request, which P0 may return inside an access bundle that grants it */
+const toSshRequest = (
+  request: PermissionRequest<PluginSshRequest>,
+  destination: string
+): PermissionRequest<PluginSshRequest> => {
+  const { type, delegation } = request as RequestWithDelegates;
+  if (type !== "bundle") return request;
+
+  const sessions = (delegation ?? []).filter(
+    ({ request: d }) => d.type === "ssh" && d.access === "session"
+  );
+  const session =
+    sessions.find(
+      ({ request: d }) => d.permission?.destination === destination
+    ) ?? (sessions.length === 1 ? sessions[0] : undefined);
+  if (!session) {
+    throw `Found an access bundle but no SSH access to ${destination} in it. ${getContactMessage()}`;
+  }
+  return {
+    ...request,
+    ...session.request,
+  } as PermissionRequest<PluginSshRequest>;
 };
 
 const pluginToCliRequest = async (
