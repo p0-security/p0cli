@@ -350,7 +350,7 @@ jobs:
           distribution: "microsoft"
           java-version: ${{ env.JAVA_VERSION }}
           architecture: "aarch64"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           architecture: ${{ matrix.arch }}
@@ -415,7 +415,7 @@ jobs:
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: yarn
