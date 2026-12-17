@@ -10,18 +10,24 @@ on:
 jobs:
   publish-npm:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing exchanges this job's OIDC token for a publish credential
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ^22
+          # Trusted publishing needs npm 11.5.1 or newer, and Node 22 ships npm 10
+          node-version: ^24
           registry-url: https://registry.npmjs.org/
+      # Every step in this job can request the OIDC token, so dependency
+      # install scripts must not run here
       - name: Yarn install
-        run: yarn install --ignore-engines --frozen-lockfile
+        run: yarn install --ignore-engines --frozen-lockfile --ignore-scripts
+      # No token: npm authenticates as the trusted publisher configured for
+      # this workflow file on npmjs.com, and attaches provenance
       - name: Publish npm package
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_AUTH_TOKEN}}
 
   # Summary + failure alert to #github-deploys. always() so it reports a failed
   # publish too. Caveat: a whole-run cancel also cancels this job, so that case
