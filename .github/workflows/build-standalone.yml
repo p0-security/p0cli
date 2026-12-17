@@ -65,7 +65,7 @@ jobs:
           security set-keychain-settings -lut 3600 build.keychain
       - name: Cache FIPS-compliant Node.js
         id: cache-fips-node
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/fips-node
           key: fips-node-${{ hashFiles('.nvmrc') }}-${{ runner.os }}-openssl3.1.2-v1
