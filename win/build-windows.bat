@@ -17,7 +17,7 @@ IF %ERRORLEVEL% NEQ 0 EXIT /B %ERRORLEVEL%
 
 echo Running postject...
 
-npx postject .\build\sea\p0.exe NODE_SEA_BLOB .\build\sea\p0.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+npx --no postject .\build\sea\p0.exe NODE_SEA_BLOB .\build\sea\p0.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
 IF %ERRORLEVEL% NEQ 0 EXIT /B %ERRORLEVEL%
 
 echo Build completed successfully.

@@ -9,6 +9,11 @@ on:
 
 name: Build Standalone CLI
 
+# The build jobs run dependency code, so they get a read-only token. Only
+# release_assets can write.
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Validate inputs
@@ -16,7 +21,7 @@ jobs:
     outputs:
       version: ${{ steps.set-version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Validate version format and set output
         id: set-version
         env:
@@ -35,37 +40,15 @@ jobs:
     needs: [validate]
     runs-on: macos-latest-xlarge
     env:
-      APPLE_APP_STORE_CONNECT_KEY_ID: ${{ secrets.APPLE_APP_STORE_CONNECT_KEY_ID }}
-      APPLE_APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APPLE_APP_STORE_CONNECT_ISSUER_ID }}
       APPLE_CODESIGN_CERT_NAME: "Developer ID Application: P0 Security, Inc. (FFR8KSH76M)"
       APPLE_INSTALLER_CERT_NAME: "Developer ID Installer: P0 Security, Inc. (FFR8KSH76M)"
       APPLE_DEVELOPER_TEAM: "FFR8KSH76M"
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup environment variables
-        run: |
-          KEYCHAIN_PASSWORD=$(openssl rand -hex 32)
-          echo "::add-mask::$KEYCHAIN_PASSWORD"
-          echo "KEYCHAIN_PASSWORD=$KEYCHAIN_PASSWORD" >> "$GITHUB_ENV"
-      - name: Import certificates and setup Keychain
-        run: |
-          echo "${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_BASE64 }}" | base64 --decode > codesign_certificate.p12
-          echo "${{ secrets.APPLE_DEVELOPER_ID_INSTALLER_CERT_BASE64 }}" | base64 --decode > installer_certificate.p12
-          echo "${{ secrets.APPLE_APP_STORE_CONNECT_PRIVATE_KEY_BASE64 }}" | base64 --decode > app_store_connect_private_key.p8
-
-          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
-          security default-keychain -s build.keychain
-          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
-
-          security import codesign_certificate.p12 -k build.keychain -P "${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}" -T /usr/bin/codesign
-          security import installer_certificate.p12 -k build.keychain -P "${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}" -T /usr/bin/pkgbuild
-          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" build.keychain
-
-          security set-keychain-settings -lut 3600 build.keychain
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Cache FIPS-compliant Node.js
         id: cache-fips-node
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/fips-node
           key: fips-node-${{ hashFiles('.nvmrc') }}-${{ runner.os }}-openssl3.1.2-v1
@@ -177,7 +160,7 @@ jobs:
           echo "$HOME/fips-node/bin" >> $GITHUB_PATH
       - name: Install yarn
         run: |
-          npm install -g yarn
+          npm install -g yarn@1.22.22
       - name: Verify FIPS Node.js
         run: |
           echo "✅ Node.js version: $($HOME/fips-node/bin/node --version)"
@@ -192,13 +175,34 @@ jobs:
 
           echo "✅ FIPS enabled: $FIPS_STATUS"
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --frozen-lockfile --ignore-scripts
       - name: Add build info to package.json
         run: node preprocess-sea.cjs "macOS" $(node -p process.arch)
-      - name: Build
+      - name: Build the CLI bundle
+        run: yarn build:macos
+      # The signing certificates are imported only here, after the dependency
+      # install and the bundle build, so those steps cannot reach them.
+      - name: Setup environment variables
         run: |
-          yarn build:macos
-          ./mac/build-macOS.sh
+          KEYCHAIN_PASSWORD=$(openssl rand -hex 32)
+          echo "::add-mask::$KEYCHAIN_PASSWORD"
+          echo "KEYCHAIN_PASSWORD=$KEYCHAIN_PASSWORD" >> "$GITHUB_ENV"
+      - name: Import certificates and setup Keychain
+        run: |
+          echo "${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_BASE64 }}" | base64 --decode > codesign_certificate.p12
+          echo "${{ secrets.APPLE_DEVELOPER_ID_INSTALLER_CERT_BASE64 }}" | base64 --decode > installer_certificate.p12
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+
+          security import codesign_certificate.p12 -k build.keychain -P "${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}" -T /usr/bin/codesign
+          security import installer_certificate.p12 -k build.keychain -P "${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}" -T /usr/bin/pkgbuild
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" build.keychain
+
+          security set-keychain-settings -lut 3600 build.keychain
+      - name: Build the binary and the URL handler
+        run: ./mac/build-macOS.sh
       - name: Run Swift unit tests
         run: |
           xcodebuild test \
@@ -289,7 +293,12 @@ jobs:
           # Create the signed package
           pkgbuild --identifier dev.p0.cli --version "${{ env.VERSION }}" --install-location / --sign "${{ env.APPLE_INSTALLER_CERT_NAME }}" --keychain "build.keychain" --root build/sea/root build/sea/p0-macOS-${{ env.VERSION }}.pkg
       - name: Notarize build artifact
+        env:
+          APPLE_APP_STORE_CONNECT_KEY_ID: ${{ secrets.APPLE_APP_STORE_CONNECT_KEY_ID }}
+          APPLE_APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APPLE_APP_STORE_CONNECT_ISSUER_ID }}
         run: |
+          echo "${{ secrets.APPLE_APP_STORE_CONNECT_PRIVATE_KEY_BASE64 }}" | base64 --decode > app_store_connect_private_key.p8
+
           # Submit for notarization and capture the submission ID
           SUBMISSION_ID=$(xcrun notarytool submit build/sea/p0-macOS-${{ env.VERSION }}.pkg --key app_store_connect_private_key.p8 --key-id "$APPLE_APP_STORE_CONNECT_KEY_ID" --issuer "$APPLE_APP_STORE_CONNECT_ISSUER_ID" --wait --output-format json | jq -r '.id')
 
@@ -298,7 +307,7 @@ jobs:
 
           xcrun stapler staple build/sea/p0-macOS-${{ env.VERSION }}.pkg
       - name: Upload artifact to workflow
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: p0-macOS-${{ env.VERSION }}
           path: build/sea/p0-macOS-${{ env.VERSION }}.pkg
@@ -308,15 +317,6 @@ jobs:
           # to Node 24 / OpenSSL 3.5. Pointing that at the FIPS-node 3.1.2 provider breaks
           # the action's crypto (EVP_DigestSqueeze: method not supported). Unset them here
           # so the runner's default OpenSSL is used.
-          OPENSSL_CONF: ""
-          OPENSSL_MODULES: ""
-      - name: Upload artifact to release
-        if: github.event_name != 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/sea/p0-macOS-${{ env.VERSION }}.pkg
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENSSL_CONF: ""
           OPENSSL_MODULES: ""
       - name: Cleanup keychain
@@ -335,36 +335,29 @@ jobs:
           - arch: arm64
             os: windows-11-arm
     env:
-      SSL_COM_USERNAME: ${{ secrets.SSL_COM_USERNAME }}
-      SSL_COM_PASSWORD: ${{ secrets.SSL_COM_PASSWORD }}
-      SSL_COM_TOTP_SECRET: ${{ secrets.SSL_COM_TOTP_SECRET }}
-      SSL_COM_CREDENTIAL_ID: ${{ secrets.SSL_COM_CREDENTIAL_ID }}
       JAVA_VERSION: "21"
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Setup Java (arm64 only)
         if: matrix.arch == 'arm64'
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: "microsoft"
           java-version: ${{ env.JAVA_VERSION }}
           architecture: "aarch64"
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           architecture: ${{ matrix.arch }}
-          cache: yarn
-          cache-dependency-path: |
-            yarn.lock
       - name: Setup WiX Toolset v4
         run: |
           dotnet tool install --global wix --version 4.0.5
           wix extension add WixToolset.UI.wixext/4.0.5
           wix extension add WixToolset.Util.wixext/4.0.5
-      - uses: KamaranL/add-signtool-action@v1
+      - uses: KamaranL/add-signtool-action@d0027a4cf430f8dfdb15fba53410d0c76b7566f4 # v1
       - name: Yarn install
-        run: yarn install
+        run: yarn install --frozen-lockfile --ignore-scripts
       - name: Add build info to package.json
         run: node preprocess-sea.cjs "Windows" ${{ matrix.arch }}
       - name: Build
@@ -374,10 +367,10 @@ jobs:
       - name: Sign binary
         uses: sslcom/esigner-codesign@b7f8ff36fc0de8690fbbab8e5b4421d29802f747
         with:
-          username: ${{ env.SSL_COM_USERNAME }}
-          password: ${{ env.SSL_COM_PASSWORD }}
-          totp_secret: ${{ env.SSL_COM_TOTP_SECRET }}
-          credential_id: ${{ env.SSL_COM_CREDENTIAL_ID }}
+          username: ${{ secrets.SSL_COM_USERNAME }}
+          password: ${{ secrets.SSL_COM_PASSWORD }}
+          totp_secret: ${{ secrets.SSL_COM_TOTP_SECRET }}
+          credential_id: ${{ secrets.SSL_COM_CREDENTIAL_ID }}
           file_path: ${{ github.workspace }}\build\sea\p0.exe
           override: true
           command: sign
@@ -388,25 +381,18 @@ jobs:
       - name: Sign installer
         uses: sslcom/esigner-codesign@b7f8ff36fc0de8690fbbab8e5b4421d29802f747
         with:
-          username: ${{ env.SSL_COM_USERNAME }}
-          password: ${{ env.SSL_COM_PASSWORD }}
-          totp_secret: ${{ env.SSL_COM_TOTP_SECRET }}
-          credential_id: ${{ env.SSL_COM_CREDENTIAL_ID }}
+          username: ${{ secrets.SSL_COM_USERNAME }}
+          password: ${{ secrets.SSL_COM_PASSWORD }}
+          totp_secret: ${{ secrets.SSL_COM_TOTP_SECRET }}
+          credential_id: ${{ secrets.SSL_COM_CREDENTIAL_ID }}
           file_path: ${{ github.workspace }}\build\sea\p0-windows-${{ matrix.arch }}-${{ env.VERSION }}.msi
           override: true
           command: sign
       - name: Upload artifact to workflow
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: p0-windows-${{ matrix.arch }}-${{ env.VERSION }}
           path: build\sea\p0-windows-${{ matrix.arch }}-${{ env.VERSION }}.msi
-      - name: Upload artifact to release
-        if: github.event_name != 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: build/sea/p0-windows-${{ matrix.arch }}-${{ env.VERSION }}.msi
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   build_debian:
     name: Build CLI (Debian package) on Linux
     needs: [validate]
@@ -414,15 +400,12 @@ jobs:
     env:
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-          cache: yarn
-          cache-dependency-path: |
-            yarn.lock
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --frozen-lockfile --ignore-scripts
       - name: Add build info to package.json
         run: node preprocess-sea.cjs "Linux" $(node -p process.arch)
       - name: Build
@@ -445,23 +428,44 @@ jobs:
           # Build the .deb package
           dpkg-deb --build build/sea/deb build/sea/p0-debian-${{ env.VERSION }}.deb
       - name: Upload artifact to workflow
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: p0-debian-${{ env.VERSION }}
           path: build/sea/p0-debian-${{ env.VERSION }}.deb
-      - name: Upload artifact to release
-        if: github.event_name != 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
+
+  # Attests the installers and attaches them to the release. This is the only
+  # job with write permissions, and it runs no repository or dependency code.
+  release_assets:
+    name: Attest and upload installers
+    needs: [validate, build_macos, build_windows, build_debian]
+    # A failed platform does not hold back the other platforms' installers
+    if: ${{ !cancelled() && needs.validate.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # attach the installers to the release
+      id-token: write # sign the provenance attestation
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          files: build/sea/p0-debian-${{ env.VERSION }}.deb
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          pattern: p0-*
+          path: installers
+          merge-multiple: true
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: installers/*
+      - name: Upload installers to release
+        if: github.event_name != 'workflow_dispatch'
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: installers/*
 
   # Summary + failure alert to #github-deploys. always() so it reports a failed
   # build too. Caveat: a whole-run cancel also cancels this job, so that case
   # goes unreported.
   notify:
-    needs: [validate, build_macos, build_windows, build_debian]
+    needs: [validate, build_macos, build_windows, build_debian, release_assets]
     if: always()
     permissions:
       contents: read
