@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
           node-version: ^22
           cache: yarn
@@ -23,7 +23,7 @@ jobs:
         run: |
           echo dir="$(yarn cache dir)" >> $GITHUB_OUTPUT
           echo version="$(yarn cache dir)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v3
+      - uses: actions/cache@v6
         with:
           path: |
             **/node_modules

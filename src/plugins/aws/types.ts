@@ -60,10 +60,7 @@ export type AwsIamFederationLogin = {
 };
 
 export type FederationProviderType =
-  | "entra"
-  | "okta"
-  | "pingfederate"
-  | "pingone";
+  "entra" | "okta" | "pingfederate" | "pingone";
 
 /** Gets SAML responses for AWS from an identity provider's app */
 export type SamlSource = {
@@ -81,10 +78,7 @@ export type AwsIamFederationConfig = {
 };
 
 export type AwsLogin =
-  | AwsFederatedLogin
-  | AwsIamFederationLogin
-  | AwsIamLogin
-  | AwsIdcLogin;
+  AwsFederatedLogin | AwsIamFederationLogin | AwsIamLogin | AwsIdcLogin;
 
 export type AwsItemConfig = {
   label?: string;
