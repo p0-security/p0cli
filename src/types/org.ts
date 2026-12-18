@@ -85,9 +85,7 @@ type CloudflareOidcPkceProvider = BaseOidcPkceProvider & {
 };
 
 type OidcPkceProvider =
-  | CloudflareOidcPkceProvider
-  | OktaOidcPkceProvider
-  | PingIdOidcPkceProvider;
+  CloudflareOidcPkceProvider | OktaOidcPkceProvider | PingIdOidcPkceProvider;
 
 type SsoProvider =
   | AzureOidcProvider

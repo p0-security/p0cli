@@ -67,8 +67,7 @@ export type AccessPattern = {
 };
 
 export type SshHostKeyInfo =
-  | { alias: string; path: string; keys: string[] }
-  | undefined;
+  { alias: string; path: string; keys: string[] } | undefined;
 
 export type SshProvider<
   PR extends PluginSshRequest = PluginSshRequest,
@@ -202,7 +201,4 @@ export type SshProvider<
 };
 
 export type SshRequest =
-  | AwsSshRequest
-  | AzureSshRequest
-  | GcpSshRequest
-  | SelfHostedSshRequest;
+  AwsSshRequest | AzureSshRequest | GcpSshRequest | SelfHostedSshRequest;

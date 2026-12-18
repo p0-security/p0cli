@@ -42,9 +42,7 @@ type PosixAccount = {
   gid: string;
   // See https://cloud.google.com/compute/docs/oslogin/rest/Shared.Types/OperatingSystemType
   operatingSystemType:
-    | "LINUX"
-    | "OPERATING_SYSTEM_TYPE_UNSPECIFIED"
-    | "WINDOWS";
+    "LINUX" | "OPERATING_SYSTEM_TYPE_UNSPECIFIED" | "WINDOWS";
   homeDirectory?: string;
   primary?: boolean;
 };
