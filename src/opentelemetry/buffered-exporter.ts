@@ -81,11 +81,8 @@ export class BufferedSpanExporter implements SpanExporter {
     if (this.buffer.length > 0) {
       const toFlush = this.buffer.splice(0);
       try {
-        this.delegate.export(toFlush, (result) => {
-          if (result.code === ExportResultCode.FAILED) {
-            // Silently ignore export failures
-          }
-        });
+        // Traces are best-effort telemetry; ignore the export result.
+        this.delegate.export(toFlush, () => {});
       } catch (error) {
         // Silently ignore export errors
       }
