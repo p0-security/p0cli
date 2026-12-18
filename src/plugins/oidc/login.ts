@@ -42,6 +42,8 @@ const oidcProviderLabels = (providerType: LoginPluginType) => {
       return "Okta";
     case "ping":
       return "PingOne";
+    case "pingfederate":
+      return "PingFederate";
     case "google":
     case "google-oidc":
       return "Google";

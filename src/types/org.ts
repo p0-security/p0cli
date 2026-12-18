@@ -79,6 +79,10 @@ type PingIdOidcPkceProvider = BaseOidcPkceProvider & {
   environmentId: string;
 };
 
+type PingFederateOidcPkceProvider = BaseOidcPkceProvider & {
+  providerType: "pingfederate";
+};
+
 type CloudflareOidcPkceProvider = BaseOidcPkceProvider & {
   providerType: "cloudflare";
   clientSecret: string;
@@ -87,6 +91,7 @@ type CloudflareOidcPkceProvider = BaseOidcPkceProvider & {
 type OidcPkceProvider =
   | CloudflareOidcPkceProvider
   | OktaOidcPkceProvider
+  | PingFederateOidcPkceProvider
   | PingIdOidcPkceProvider;
 
 type SsoProvider =
