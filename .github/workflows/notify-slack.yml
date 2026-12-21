@@ -35,7 +35,7 @@ jobs:
       RELEASE_AUTHOR: ${{ github.event.release.author.login }}
       SLACK_USER_MAP: ${{ vars.SLACK_USER_MAP }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: build
         run: ./.github/scripts/notify-slack-summary.sh
 
