@@ -8,20 +8,77 @@ on:
     types: [published]
 
 jobs:
-  publish-npm:
+  # Builds the package without any publish credential. Only the tarball
+  # crosses to the publish job.
+  pack:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ^22
-          registry-url: https://registry.npmjs.org/
       - name: Yarn install
-        run: yarn install --ignore-engines --frozen-lockfile
+        run: yarn install --ignore-engines --frozen-lockfile --ignore-scripts
+      - name: Build
+        run: yarn clean && yarn build
+      # The build already ran, and the only other script is `prepare`, which
+      # installs git hooks
+      - name: Pack
+        run: npm pack --ignore-scripts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: p0security-cli-*.tgz
+          if-no-files-found: error
+
+  # Any step in this job can trade its OIDC token for a publish credential, so
+  # it checks out no code, installs nothing and runs no package scripts.
+  publish-npm:
+    needs: [pack]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm trusted publishing exchanges this job's OIDC token for a publish credential
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: incoming
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # Trusted publishing needs npm 11.5.1 or newer, and Node 22 ships npm 10
+          node-version: ^24
+          registry-url: https://registry.npmjs.org/
+      # npm applies publishConfig before the OIDC exchange, even with scripts
+      # disabled. Repack only the checked tree so npm reads the same manifest.
+      - name: Validate and repack the CLI
+        run: |
+          shopt -s nullglob
+          files=(incoming/p0security-cli-*.tgz)
+          if (( ${#files[@]} != 1 )); then
+            echo "::error::Expected exactly one CLI tarball."
+            exit 1
+          fi
+          mkdir checked
+          tar -xzf "${files[0]}" -C checked --keep-old-files package
+          node <<'NODE'
+          const assert = require("node:assert/strict");
+          const fs = require("node:fs");
+          for (const entry of fs.readdirSync("checked", { recursive: true, withFileTypes: true })) {
+            assert(entry.isFile() || entry.isDirectory(), "Unexpected link or special file in CLI package");
+          }
+          const pkg = JSON.parse(fs.readFileSync("checked/package/package.json", "utf8"));
+          assert.equal(pkg.name, "@p0security/cli");
+          assert.equal(typeof pkg.version, "string");
+          assert.equal(`v${pkg.version}`, process.env.GITHUB_REF_NAME);
+          assert(!Object.hasOwn(pkg, "publishConfig"), "CLI package must not set publishConfig");
+          NODE
+          tar -czf cli.tgz -C checked package
+      # No token: npm authenticates as the trusted publisher configured for
+      # this workflow file on npmjs.com, and attaches provenance
       - name: Publish npm package
-        run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_AUTH_TOKEN}}
+        run: npm publish ./cli.tgz --ignore-scripts
 
   # Summary + failure alert to #github-deploys. always() so it reports a failed
   # publish too. Caveat: a whole-run cancel also cancels this job, so that case
