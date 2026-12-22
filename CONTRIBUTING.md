@@ -24,7 +24,12 @@ follow certain guidelines, in order to ensure usability of the CLI:
 
 ## Single-Artifact Binary
 
-To build the CLI as a single-artifact binary, use the `yarn build:macos` script and then
-run `build-macOS.sh`. You must have NodeJS version 22 or newer currently installed on your system
-when building the standalone CLI. The resulting binary will be output to `/build/sea`, and can
-be run even if NodeJS is uninstalled on your system. Currently only MacOS is supported.
+Standalone releases use the Node.js 24 version pinned in `.nvmrc`. Generate the SEA blob
+with the same Node.js binary that will run it. The npm CLI still supports Node.js 22.
+
+On Debian, run `nvm install`, `yarn install --frozen-lockfile`, `yarn build:debian`,
+then `./debian/build-debian.sh`. Check the result with `./build/sea/p0 --version`.
+
+For Windows and macOS, see [the standalone workflow](.github/workflows/build-standalone.yml).
+The macOS release builds Node.js from source against the shared OpenSSL 3.1.2 libraries
+and FIPS provider. It does not use the OpenSSL bundled with stock Node.js 24.
