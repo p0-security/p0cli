@@ -44,15 +44,41 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: npm-package
+          path: incoming
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Trusted publishing needs npm 11.5.1 or newer, and Node 22 ships npm 10
           node-version: ^24
           registry-url: https://registry.npmjs.org/
+      # npm applies publishConfig before the OIDC exchange, even with scripts
+      # disabled. Repack only the checked tree so npm reads the same manifest.
+      - name: Validate and repack the CLI
+        run: |
+          shopt -s nullglob
+          files=(incoming/p0security-cli-*.tgz)
+          if (( ${#files[@]} != 1 )); then
+            echo "::error::Expected exactly one CLI tarball."
+            exit 1
+          fi
+          mkdir checked
+          tar -xzf "${files[0]}" -C checked --keep-old-files package
+          node <<'NODE'
+          const assert = require("node:assert/strict");
+          const fs = require("node:fs");
+          for (const entry of fs.readdirSync("checked", { recursive: true, withFileTypes: true })) {
+            assert(entry.isFile() || entry.isDirectory(), "Unexpected link or special file in CLI package");
+          }
+          const pkg = JSON.parse(fs.readFileSync("checked/package/package.json", "utf8"));
+          assert.equal(pkg.name, "@p0security/cli");
+          assert.equal(typeof pkg.version, "string");
+          assert.equal(`v${pkg.version}`, process.env.GITHUB_REF_NAME);
+          assert(!Object.hasOwn(pkg, "publishConfig"), "CLI package must not set publishConfig");
+          NODE
+          tar -czf cli.tgz -C checked package
       # No token: npm authenticates as the trusted publisher configured for
       # this workflow file on npmjs.com, and attaches provenance
       - name: Publish npm package
-        run: npm publish p0security-cli-*.tgz --ignore-scripts
+        run: npm publish ./cli.tgz --ignore-scripts
 
   # Summary + failure alert to #github-deploys. always() so it reports a failed
   # publish too. Caveat: a whole-run cancel also cancels this job, so that case
