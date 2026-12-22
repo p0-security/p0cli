@@ -16,7 +16,7 @@ jobs:
     outputs:
       version: ${{ steps.set-version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate version format and set output
         id: set-version
         env:
@@ -42,7 +42,7 @@ jobs:
       APPLE_DEVELOPER_TEAM: "FFR8KSH76M"
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup environment variables
         run: |
           KEYCHAIN_PASSWORD=$(openssl rand -hex 32)
@@ -180,25 +180,27 @@ jobs:
           npm install -g yarn
       - name: Verify FIPS Node.js
         run: |
-          echo "✅ Node.js version: $($HOME/fips-node/bin/node --version)"
-
-          # Check FIPS mode and fail if not enabled
-          FIPS_STATUS=$($HOME/fips-node/bin/node --enable-fips -e "console.log(require('crypto').getFips())")
-
-          if [ "$FIPS_STATUS" != "1" ]; then
-            echo "❌ FIPS mode is not enabled! Expected '1', got '$FIPS_STATUS'"
-            exit 1
-          fi
-
-          echo "✅ FIPS enabled: $FIPS_STATUS"
+          # Check the runtime on PATH, since that's what the SEA script copies.
+          # macOS uses the existing shared OpenSSL, not Node 24's bundled version.
+          node --enable-fips <<'NODE'
+          const assert = require("node:assert/strict");
+          const crypto = require("node:crypto");
+          const fs = require("node:fs");
+          assert.equal(process.version, fs.readFileSync(".nvmrc", "utf8").trim());
+          assert.equal(process.versions.openssl, "3.1.2");
+          assert.equal(crypto.getFips(), 1);
+          crypto.createHash("sha256").update("p0").digest();
+          NODE
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --frozen-lockfile
       - name: Add build info to package.json
         run: node preprocess-sea.cjs "macOS" $(node -p process.arch)
       - name: Build
+        shell: bash
         run: |
           yarn build:macos
           ./mac/build-macOS.sh
+          ./build/sea/p0 --version | grep -F '(built for macOS/'
       - name: Run Swift unit tests
         run: |
           xcodebuild test \
@@ -342,7 +344,7 @@ jobs:
       JAVA_VERSION: "21"
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Setup Java (arm64 only)
         if: matrix.arch == 'arm64'
         uses: actions/setup-java@v6
@@ -364,13 +366,19 @@ jobs:
           wix extension add WixToolset.Util.wixext/4.0.5
       - uses: KamaranL/add-signtool-action@v1
       - name: Yarn install
-        run: yarn install
+        run: yarn install --frozen-lockfile
       - name: Add build info to package.json
         run: node preprocess-sea.cjs "Windows" ${{ matrix.arch }}
       - name: Build
         run: |
           yarn build:windows
           .\win\build-windows.bat
+      - name: Check standalone CLI
+        run: |
+          $version = .\build\sea\p0.exe --version
+          if ($LASTEXITCODE -ne 0 -or $version -notlike '*(built for Windows/${{ matrix.arch }})') {
+            throw "Unexpected standalone version: $version"
+          }
       - name: Sign binary
         uses: sslcom/esigner-codesign@b7f8ff36fc0de8690fbbab8e5b4421d29802f747
         with:
@@ -414,7 +422,7 @@ jobs:
     env:
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -422,13 +430,15 @@ jobs:
           cache-dependency-path: |
             yarn.lock
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --frozen-lockfile
       - name: Add build info to package.json
         run: node preprocess-sea.cjs "Linux" $(node -p process.arch)
       - name: Build
+        shell: bash
         run: |
           yarn build:debian
           ./debian/build-debian.sh
+          ./build/sea/p0 --version | grep -F '(built for Linux/'
       - name: Package application
         run: |
           mkdir -p build/sea/deb/usr/local/bin

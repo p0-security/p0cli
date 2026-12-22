@@ -7,31 +7,34 @@ name: Test
 
 jobs:
   test:
-    name: Test
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - name: Test
+            node: 22
+          - name: Test (standalone)
+            node-file: .nvmrc
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: ^22
+          node-version: ${{ matrix.node }}
+          node-version-file: ${{ matrix.node-file }}
           cache: yarn
-          cache-dependency-path: |
-            yarn.lock
-      - name: Get yarn cache directory path
-        id: yarn-cache-dir-path
-        run: |
-          echo dir="$(yarn cache dir)" >> $GITHUB_OUTPUT
-          echo version="$(yarn cache dir)" >> $GITHUB_OUTPUT
-      - uses: actions/cache@v6
-        with:
-          path: |
-            **/node_modules
-            ${{ steps.yarn-cache-dir-path.outputs.dir }}
-          key: ${{ runner.os }}-yarn-${{ steps.yarn-cache-dir-path.outputs.version }}-${{ hashFiles('**/yarn.lock') }}
       - name: Yarn install
-        run: yarn install
+        run: yarn install --frozen-lockfile
       - name: Build
         run: yarn build
       - name: Run tests
         run: yarn test:unit
+      - name: Check Linux standalone CLI
+        if: matrix.node-file
+        shell: bash
+        run: |
+          node preprocess-sea.cjs Linux "$(node -p process.arch)"
+          node esbuild.js
+          ./debian/build-debian.sh
+          ./build/sea/p0 --version | grep -F '(built for Linux/'
