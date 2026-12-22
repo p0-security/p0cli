@@ -14,7 +14,7 @@ import { Authn, Identity } from "../../types/identity";
 import { TokenResponse } from "../../types/oidc";
 import { OrgData } from "../../types/org";
 import { getAppName } from "../../util";
-import { tracesUrl } from "../api";
+import { auditLogin, tracesUrl } from "../api";
 import { authenticateToFirebase } from "../firestore";
 import { print2 } from "../stdio";
 import { getExpiredCredentialsMessage } from "../util";
@@ -113,7 +113,7 @@ export const remainingTokenTime = (identity: Identity) =>
 const loadCredentialsWithAutoLogin = async (options?: {
   noRefresh?: boolean;
   debug?: boolean;
-}): Promise<Identity> => {
+}): Promise<{ identity: Identity; isNewLogin: boolean }> => {
   let identity: Identity;
   try {
     identity = await loadCredentials();
@@ -124,13 +124,16 @@ const loadCredentialsWithAutoLogin = async (options?: {
         { debug: options?.debug, skipAuthenticate: true }
       );
       print2("\n");
-      return loadCredentialsWithAutoLogin({ noRefresh: true });
+      return {
+        ...(await loadCredentialsWithAutoLogin({ noRefresh: true })),
+        isNewLogin: true,
+      };
     }
     throw e;
   }
 
   if (remainingTokenTime(identity) > MIN_REMAINING_TOKEN_TIME_SECONDS) {
-    return identity;
+    return { identity, isNewLogin: false };
   }
 
   if (options?.noRefresh) {
@@ -142,7 +145,10 @@ const loadCredentialsWithAutoLogin = async (options?: {
     { debug: options?.debug, skipAuthenticate: true }
   );
   print2("\u200B"); // Force a new line
-  return loadCredentialsWithAutoLogin({ noRefresh: true });
+  return {
+    ...(await loadCredentialsWithAutoLogin({ noRefresh: true })),
+    isNewLogin: true,
+  };
 };
 
 export const writeIdentity = async (
@@ -179,7 +185,7 @@ export const authenticate = async (options?: {
   noRefresh?: boolean;
   debug?: boolean;
 }): Promise<Authn> => {
-  const identity = await loadCredentialsWithAutoLogin(options);
+  const { identity, isNewLogin } = await loadCredentialsWithAutoLogin(options);
   if (options?.debug) {
     print2(`Loaded identity for user for org ${identity.org.slug}`);
     print2(`Token expires in ${remainingTokenTime(identity)} seconds`);
@@ -204,5 +210,6 @@ export const authenticate = async (options?: {
   }
 
   setOpentelemetryExporter(authn);
+  if (isNewLogin) await auditLogin(authn, options?.debug);
   return authn;
 };

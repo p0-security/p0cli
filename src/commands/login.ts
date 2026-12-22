@@ -8,7 +8,7 @@ This file is part of @p0security/cli
 
 You should have received a copy of the GNU General Public License along with @p0security/cli. If not, see <https://www.gnu.org/licenses/>.
 **/
-import { fetchAccountInfo } from "../drivers/api";
+import { auditLogin, fetchAccountInfo } from "../drivers/api";
 import {
   authenticate,
   deleteIdentity,
@@ -117,6 +117,7 @@ export const login = async (
   if (!options?.skipAuthenticate) {
     const authn = await authenticate({ debug: options?.debug });
     await validateTenantAccess(authn, options?.debug);
+    if (!loggedIn) await auditLogin(authn, options?.debug);
   }
 
   if (!loggedIn) {

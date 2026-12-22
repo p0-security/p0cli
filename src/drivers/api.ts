@@ -32,6 +32,8 @@ const sshAuditUrl = (tenant: string) =>
 const fileTransferAuditUrl = (tenant: string) =>
   `${tenantUrl(tenant)}/integrations/file-transfer/audit`;
 
+const loginAuditUrl = (tenant: string) => `${tenantUrl(tenant)}/account/login`;
+
 const commandUrl = (tenant: string) => `${tenantUrl(tenant)}/command/`;
 export const requestStatusUrl = (tenant: string, requestId: string) =>
   `${commandUrl(tenant)}${requestId}/poll`;
@@ -299,6 +301,26 @@ export const fetchWithStreaming = async function* <T>(
       throw `Network error: Unable to reach the server.`;
     } else {
       throw error;
+    }
+  }
+};
+
+/** Records a completed login in the P0 audit log. Never throws, as the user is already logged in. */
+export const auditLogin = async (authn: Authn, debug?: boolean) => {
+  try {
+    await authFetch(authn, {
+      url: loginAuditUrl(authn.identity.org.slug),
+      method: "POST",
+      body: JSON.stringify({ client: "cli" }),
+      maxTimeoutMs: 5_000,
+      debug,
+    });
+    if (debug) print2("Audit log submitted for login");
+  } catch (error) {
+    if (debug) {
+      print2(
+        `Failed to submit audit log for login: ${formatDebugError(error)}`
+      );
     }
   }
 };

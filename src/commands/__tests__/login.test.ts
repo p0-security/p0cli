@@ -8,7 +8,7 @@ This file is part of @p0security/cli
 
 You should have received a copy of the GNU General Public License along with @p0security/cli. If not, see <https://www.gnu.org/licenses/>.
 **/
-import { fetchOrgData } from "../../drivers/api";
+import { auditLogin, fetchOrgData } from "../../drivers/api";
 import * as auth from "../../drivers/auth";
 import * as config from "../../drivers/config";
 import { defaultConfig } from "../../drivers/env";
@@ -191,6 +191,21 @@ describe("login", () => {
       expect(pluginLoginMap.google).toHaveBeenCalled();
     });
 
+    it("audits the login once", async () => {
+      await login({ org: "test-org" });
+      expect(auditLogin).toHaveBeenCalledOnce();
+    });
+
+    it("audits an automatic login once", async () => {
+      credentialData = JSON.stringify({
+        ...mockIdentity,
+        credential: { expires_at: 0 },
+      });
+      await auth.authenticate();
+      expect(pluginLoginMap.google).toHaveBeenCalledOnce();
+      expect(auditLogin).toHaveBeenCalledOnce();
+    });
+
     it("should write the user's identity & config to the file system", async () => {
       await login({ org: "test-org" });
       expect(mockWriteFile.mock.calls).toMatchSnapshot();
@@ -252,6 +267,7 @@ Please contact support@p0.dev for assistance."
         expect(print2).toHaveBeenCalledWith(
           expect.stringContaining("The current session expires in ")
         );
+        expect(auditLogin).not.toHaveBeenCalled();
       });
 
       it("org provided, prints already logged-in status", async () => {
