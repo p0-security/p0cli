@@ -21,7 +21,7 @@ jobs:
     outputs:
       version: ${{ steps.set-version.outputs.version }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate version format and set output
         id: set-version
         env:
@@ -45,7 +45,7 @@ jobs:
       APPLE_DEVELOPER_TEAM: "FFR8KSH76M"
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Cache FIPS-compliant Node.js
         id: cache-fips-node
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -202,7 +202,10 @@ jobs:
 
           security set-keychain-settings -lut 3600 build.keychain
       - name: Build the binary and the URL handler
-        run: ./mac/build-macOS.sh
+        shell: bash
+        run: |
+          ./mac/build-macOS.sh
+          ./build/sea/p0 --version | grep -F '(built for macOS/'
       - name: Run Swift unit tests
         run: |
           xcodebuild test \
@@ -338,7 +341,7 @@ jobs:
       JAVA_VERSION: "21"
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Java (arm64 only)
         if: matrix.arch == 'arm64'
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -406,7 +409,7 @@ jobs:
     env:
       VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
