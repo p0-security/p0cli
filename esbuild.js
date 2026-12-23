@@ -12,8 +12,8 @@ esbuild
     // convert everything into one file, and use that file as the entrypoint to the final binary.
     bundle: true,
     platform: "node",
-    target: "node20",
-    // SEA does not support an ESM entrypoint script, so we need to output CommonJS
+    // The same Node binary builds the bundle, generates the SEA blob and runs it.
+    target: `node${process.versions.node}`,
     format: "cjs",
     outfile: "build/sea/p0.js",
     footer: {
