@@ -232,7 +232,7 @@ export const provisionRequest = async (
     return;
   }
 
-  const { id, isPreexisting } = response;
+  const { id, isPreexisting, grantId } = response;
 
   const message = isPreexisting
     ? "Existing access found.  Connecting to instance."
@@ -246,42 +246,35 @@ export const provisionRequest = async (
   if (!result) process.exit(1);
 
   return {
-    requestId: id,
-    provisionedRequest: toSshRequest(response.request, destination),
+    requestId: grantId ?? id,
+    provisionedRequest: toGrantedRequest(response.request, grantId),
     publicKey,
     privateKey,
   };
 };
 
 type RequestWithDelegates = {
-  type: string;
-  delegation?: {
-    request: { type?: string; access?: string; permission?: any };
-  }[];
+  delegation?: { request: object }[];
 };
 
-/** Returns the SSH session request, which P0 may return inside an access bundle that grants it */
-const toSshRequest = (
+/** Returns the request that `grantId` names, which P0 may return inside an access bundle
+ *
+ * A `grantId` is the request's ID, followed for a delegate by `/` and its dotted indexes.
+ */
+const toGrantedRequest = (
   request: PermissionRequest<PluginSshRequest>,
-  destination: string
+  grantId: string | undefined
 ): PermissionRequest<PluginSshRequest> => {
-  const { type, delegation } = request as RequestWithDelegates;
-  if (type !== "bundle") return request;
-
-  const sessions = (delegation ?? []).filter(
-    ({ request: d }) => d.type === "ssh" && d.access === "session"
-  );
-  const session =
-    sessions.find(
-      ({ request: d }) => d.permission?.destination === destination
-    ) ?? (sessions.length === 1 ? sessions[0] : undefined);
-  if (!session) {
-    throw `Found an access bundle but no SSH access to ${destination} in it. ${getContactMessage()}`;
+  const indexes = grantId?.split("/")[1]?.split(".") ?? [];
+  let delegate: object = request;
+  for (const index of indexes) {
+    const next = (delegate as RequestWithDelegates).delegation?.[Number(index)];
+    if (!next) {
+      throw `Couldn't find your SSH access in the returned request. ${getContactMessage()}`;
+    }
+    delegate = next.request;
   }
-  return {
-    ...request,
-    ...session.request,
-  } as PermissionRequest<PluginSshRequest>;
+  return { ...request, ...delegate };
 };
 
 const pluginToCliRequest = async (
