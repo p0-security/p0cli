@@ -2,7 +2,7 @@
 # yarn lockfile v1
 
 
-"@aws-sdk/checksums@^3.1002.9":
+"@aws-sdk/checksums@^3.1003.0":
   version "3.1003.0"
   resolved "https://registry.yarnpkg.com/@aws-sdk/checksums/-/checksums-3.1003.0.tgz#1bd2965e885656f1098ac9fc6f587ee34bfc0290"
   integrity sha512-W8qHobioYECJiH7Z6VvkFhkvpFKvN0Uup4MMYvSdWypZvHyd2bmeRwjpI/UWPHOUbYgU6RzoW39pr5YTkloj5Q==
@@ -13,24 +13,24 @@
     "@smithy/types" "^4.21.0"
     tslib "^2.6.2"
 
-"@aws-sdk/client-s3@^3.1052.0":
-  version "3.1189.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-s3/-/client-s3-3.1189.0.tgz#dbff67cf00a2f42a0921f979d53568a43d5e0210"
-  integrity sha512-0eiho1SqL66v6bTkXPr5wliyB+OYvvlXbF9/Xp9TuOPyF80UipPiU2sU4fbMkM9EIfrJyocCIfzFNMfZpod3iQ==
+"@aws-sdk/client-s3@^3.1052.0", "@aws-sdk/client-s3@^3.1194.0":
+  version "3.1197.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-s3/-/client-s3-3.1197.0.tgz#d8cdb8d3a97cc4038cc90975d8b518f6ae7aea8a"
+  integrity sha512-xnWa0OaopKKAbVJ/d8sMuFCbMNhnqq5+IHnDBtUhwLFPg/vc/oFX/ubaVeAyYynQfqwQ24L/Rh+bQzBe96/5Rw==
   dependencies:
-    "@aws-sdk/checksums" "^3.1002.9"
-    "@aws-sdk/core" "^3.981.4"
-    "@aws-sdk/credential-provider-node" "^3.972.102"
-    "@aws-sdk/middleware-sdk-s3" "^3.972.95"
+    "@aws-sdk/checksums" "^3.1003.0"
+    "@aws-sdk/core" "^3.982.2"
+    "@aws-sdk/credential-provider-node" "^3.973.2"
+    "@aws-sdk/middleware-sdk-s3" "^3.972.99"
     "@aws-sdk/signature-v4-multi-region" "^3.996.53"
     "@aws-sdk/types" "^3.975.2"
-    "@smithy/core" "^3.42.0"
+    "@smithy/core" "^3.43.2"
     "@smithy/fetch-http-handler" "^5.8.1"
     "@smithy/node-http-handler" "^4.14.2"
     "@smithy/types" "^4.21.0"
     tslib "^2.6.2"
 
-"@aws-sdk/core@^3.981.4", "@aws-sdk/core@^3.982.2":
+"@aws-sdk/core@^3.982.2":
   version "3.982.2"
   resolved "https://registry.yarnpkg.com/@aws-sdk/core/-/core-3.982.2.tgz#d4c95ce86bd6011278ffa4ff3c63f23e4bd2b12c"
   integrity sha512-HfR8wRRXRAXC1/baKX3oLhTd9oky9ZRaDLSRFx8wufNH0eiOgLBbiaaJ6cInbNePQ5Udl4dlP8KqX7f4wScFQg==
@@ -99,7 +99,7 @@
     "@smithy/types" "^4.21.0"
     tslib "^2.6.2"
 
-"@aws-sdk/credential-provider-node@^3.972.102":
+"@aws-sdk/credential-provider-node@^3.973.2":
   version "3.973.2"
   resolved "https://registry.yarnpkg.com/@aws-sdk/credential-provider-node/-/credential-provider-node-3.973.2.tgz#ab5c8d6f014cab2281e81fe222e0f8ebfa0a434d"
   integrity sha512-iChm8x0NFwCXSfYzCuA1IS33fnW4N3EZCuwItMy1pOCMwVH5OLCIxjO82btS45oQvMgnDObUsSf9s80Yox8XMQ==
@@ -154,21 +154,22 @@
     tslib "^2.6.2"
 
 "@aws-sdk/lib-storage@^3.1052.0":
-  version "3.1189.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/lib-storage/-/lib-storage-3.1189.0.tgz#61c67ed7a617b996e57de4e377320677e1ea3e4b"
-  integrity sha512-Jv9nlBISt3UZ2qme5sL5g4J5NGWNSRqhxIPRbiTjrhLpMDtA021FuCQDrGX0dGOtAvYwBQzB2JwTD8mFtyydxA==
+  version "3.1194.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/lib-storage/-/lib-storage-3.1194.0.tgz#b0138fbb870e925aa7b580d6164d7d757c3c223b"
+  integrity sha512-1bnNRBm6vTDyamGIK+OO0rDW5TF1BI0QTAYS6jzCzc76SqL7V3XNQOEjdtHdiYXKZhS9vAcquWr9KbjFrtJNHw==
   dependencies:
-    "@smithy/core" "^3.42.0"
+    "@aws-sdk/client-s3" "^3.1194.0"
+    "@smithy/core" "^3.43.2"
     "@smithy/types" "^4.21.0"
     buffer "5.6.0"
     events "3.3.0"
     stream-browserify "3.0.0"
     tslib "^2.6.2"
 
-"@aws-sdk/middleware-sdk-s3@^3.972.95":
-  version "3.972.98"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/middleware-sdk-s3/-/middleware-sdk-s3-3.972.98.tgz#d33652c4e6fedfdd85c1dfd3b93d9b4489e9f4f2"
-  integrity sha512-EQoNB4sJF5Wst/fPVLP3yct/p/DjpAi2VuqiNTT++XaXT+B1qRRnmx8xHvqaE7pWNnMe/mOnsVCxBhnBevJlZA==
+"@aws-sdk/middleware-sdk-s3@^3.972.99":
+  version "3.972.99"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/middleware-sdk-s3/-/middleware-sdk-s3-3.972.99.tgz#3a2c492fd5ff4ea6f31b9f1a4bbb8a0fe0878936"
+  integrity sha512-xUIjA9OzL89D75dYI+Qz/Ctuc1Afw/Kyuev7YY1u9MFe4rdM+rBMGecSVZnSmSgwWDcmypAj2rn5gKy45tcxqg==
   dependencies:
     "@aws-sdk/core" "^3.982.2"
     "@aws-sdk/signature-v4-multi-region" "^3.996.53"
@@ -192,14 +193,14 @@
     tslib "^2.6.2"
 
 "@aws-sdk/s3-request-presigner@^3.1052.0":
-  version "3.1189.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/s3-request-presigner/-/s3-request-presigner-3.1189.0.tgz#f7db898a1f05b49ffcef45df454f8c3f54288c69"
-  integrity sha512-a3pj9+gkAVsMK9Ybg8twwRS9TctUs18juuZ58P/sGlv/XoZOUTxqBBYYzYkz7qfk2Qvjhf8Q9IxsUtlXGg0Pzg==
+  version "3.1194.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/s3-request-presigner/-/s3-request-presigner-3.1194.0.tgz#50c42a8286f36dba78baf07bc8bc1dfb681ff18e"
+  integrity sha512-HdGZ8zAS3UJDEgaUCIArNvoBVk8CrOtqTTjQveApz3XPY0mX0ay36u5ZUm8RViMbhF9OBbj2oYiAT67shOuxhA==
   dependencies:
-    "@aws-sdk/core" "^3.981.4"
+    "@aws-sdk/core" "^3.982.2"
     "@aws-sdk/signature-v4-multi-region" "^3.996.53"
     "@aws-sdk/types" "^3.975.2"
-    "@smithy/core" "^3.42.0"
+    "@smithy/core" "^3.43.2"
     "@smithy/types" "^4.21.0"
     tslib "^2.6.2"
 
@@ -1191,10 +1192,10 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@opentelemetry/api-config@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/api-config/-/api-config-0.302.0.tgz#fb805cca3323a5f201a900e767d3eda78e79be33"
-  integrity sha512-IJboc3K8crc3KMNmDA4Q3G1KYsVwWU9qma+RjEORA8o0KQ17DnC6ARilFBEFEY+ur4IG6cFqJ5YgTkDRWgw85Q==
+"@opentelemetry/api-config@0.303.0", "@opentelemetry/api-config@^0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/api-config/-/api-config-0.303.0.tgz#57fe15886daf34e6a6955d8a029f77d1120a740a"
+  integrity sha512-tpMc1X29W4e7YH8BzHxXPZJUXVQ8QwEngXUVq0QgzlgB8IhBIh7MvZ8EO8t1HWAo1Jo3ZX0FEqEMYpHwn2DBzw==
 
 "@opentelemetry/api@^1.9.0":
   version "1.10.0"
@@ -1206,22 +1207,15 @@
   resolved "https://registry.yarnpkg.com/@opentelemetry/context-async-hooks/-/context-async-hooks-2.12.0.tgz#2ab3fa3027d05b0f4019c309dd4def1af0dc22ac"
   integrity sha512-iK/1nD7mmZVkuYjVjkdFBiCvzntJdFny1S3CYbUYyOq7V5enL6XX+gJ7eh965L1LnS11VA8mQ7Ej/ck04SB0MQ==
 
-"@opentelemetry/context-async-hooks@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/context-async-hooks/-/context-async-hooks-3.1.2.tgz#818a27b5f3ada6fcbd1dae9fc170a650f8236ab6"
-  integrity sha512-2TDXgwntFgi+A3/7eu7IBhBuxtyFSKiId+piSBGv6+MYxx1qMMYRslf2iwl8CiT0hOHnzo8XU9WeDI4xOxkgeg==
+"@opentelemetry/context-async-hooks@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/context-async-hooks/-/context-async-hooks-3.2.0.tgz#b0134b9d25c15fafe25adc1227f46bc935fb0f2f"
+  integrity sha512-ce43U2ucbiyYvHwIZY25l1F07ildh0YOGczVkaGONfJNNwG7Ztvea5XKQiBkzgRITk53GiBoeo4MQz/QPh8b7Q==
 
 "@opentelemetry/core@2.12.0":
   version "2.12.0"
   resolved "https://registry.yarnpkg.com/@opentelemetry/core/-/core-2.12.0.tgz#b44e9806111f066a2df578e37fc88ef46ccdfe20"
   integrity sha512-1HsSAuvT4/my0QrXWsyXFdWjKaPeCHsismKZgEEIb8NK13LP6DrMRlsUbvD/0F9mDWK3xDom9AMv3IscxgOnOQ==
-  dependencies:
-    "@opentelemetry/semantic-conventions" "^1.29.0"
-
-"@opentelemetry/core@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/core/-/core-3.1.2.tgz#1fda9527dade060c04fd1dfdeb2f4fd8cb690570"
-  integrity sha512-Vbur9GXZq8dev/3urTac9519yJjQohCOyWBl1F2wF8oLvBmHo13QYL5VmBJUaU2GVyoGzYwv/tupCv/34s79OQ==
   dependencies:
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
@@ -1232,177 +1226,178 @@
   dependencies:
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/exporter-logs-otlp-grpc@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-grpc/-/exporter-logs-otlp-grpc-0.302.0.tgz#518db4836d694d2cff1a969d94d582811eacb21c"
-  integrity sha512-PLwQBwEqUSi5oPJoJbU0x/XNu+/o1+CODuu8X5/drCAEvtPuuLDsscyk+53U5+pHoVzgmonfWxWZ8sI7XZWT9Q==
+"@opentelemetry/exporter-logs-otlp-grpc@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-grpc/-/exporter-logs-otlp-grpc-0.303.0.tgz#0b791c650f99a0ec1a95d4697e37912b4642702a"
+  integrity sha512-zQSeq9V6HmLU8LlK9dbI6AifUew3GyvbTrmo1ocAMErBn3jCYErCGdDpWcLZ9ASU2oerrNKvoFPoXrcrpCGzRA==
   dependencies:
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-grpc-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-logs" "3.1.2"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-grpc-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-logs" "3.2.0"
 
-"@opentelemetry/exporter-logs-otlp-http@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-http/-/exporter-logs-otlp-http-0.302.0.tgz#b903e9bf014452a35f0e3bb7cf04b88a94b7581e"
-  integrity sha512-V/7EpIpYWbLJEbfz7Hi4iPameXA3IuAhe9CEVQkguEpRqXDx7wrb5JXPUum/0dI+rin/KOcK82D0EX/zT5F9Qg==
+"@opentelemetry/exporter-logs-otlp-http@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-http/-/exporter-logs-otlp-http-0.303.0.tgz#a682b29be5b14d458b49e61ad2d488248414d561"
+  integrity sha512-h30WnnqpTmPHaQnIf65YgLgsmomD40jsgfFYPqpEVPv5dFKM79Tul2VW1ubMK66i4GhSvGJ8wN3QncF1vNJvpg==
   dependencies:
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-logs" "3.1.2"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-logs" "3.2.0"
 
-"@opentelemetry/exporter-logs-otlp-proto@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-proto/-/exporter-logs-otlp-proto-0.302.0.tgz#a83b8394a3181c431534a4f84d9ea4d46c3e1dbf"
-  integrity sha512-gvdGBpr6rIa8JdWHcVihjDlmZ+sUYr1+yaMCo/9mHhTjYr7IonXg9uweytdna3BKDV59nvO6QEETmtK7LANCVg==
+"@opentelemetry/exporter-logs-otlp-proto@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-logs-otlp-proto/-/exporter-logs-otlp-proto-0.303.0.tgz#45223f8bac16b88d57382831c9fdeb13c93e1135"
+  integrity sha512-sZZUtBKyhHXxfZ2iHdMDAjxZBJUn0x+7pj7iLe32AgA2WOUQJlzzlwUA6itEjWJ3KKpA61mooj4Rv+GSbW5xKw==
   dependencies:
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-logs" "3.1.2"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-logs" "3.2.0"
 
-"@opentelemetry/exporter-metrics-otlp-grpc@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-metrics-otlp-grpc/-/exporter-metrics-otlp-grpc-0.302.0.tgz#f20be41c751e36ac0f3e37fa4c4c2867a03fe957"
-  integrity sha512-iYU55wYNICYF/dZDTFqv2IiyXcmC4yp3RhHi7LQB3ud7zjAn9m37R9kPMnhxS5GJJeTleK7cIUjx0oCEaEprgg==
+"@opentelemetry/exporter-metrics-otlp-grpc@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-metrics-otlp-grpc/-/exporter-metrics-otlp-grpc-0.303.0.tgz#2a4415089a8d0e294b7e19c12081a4cd9898c3f4"
+  integrity sha512-O8jtDaRXekIUyNjUk1NFoK9dCFbHAQ7DtKQd3/vYjUomazdnZGlKTvVhB8zfSgdAt/O5ey51+77NoV748L/WCQ==
   dependencies:
-    "@opentelemetry/exporter-metrics-otlp-http" "0.302.0"
-    "@opentelemetry/otlp-grpc-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
+    "@opentelemetry/exporter-metrics-otlp-http" "0.303.0"
+    "@opentelemetry/otlp-grpc-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
 
-"@opentelemetry/exporter-metrics-otlp-http@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-metrics-otlp-http/-/exporter-metrics-otlp-http-0.302.0.tgz#16e6e3aa808b8f1011075d3f08faf5ba2b9c2a88"
-  integrity sha512-S8nvqhgAz01pMvpVEAiRnA71ca6Q+jLEtURBRIJ65QfAHylK1cFatpKxeCUleyaG9aYUkCMNDmyI2vqB5jb9oA==
+"@opentelemetry/exporter-metrics-otlp-http@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-metrics-otlp-http/-/exporter-metrics-otlp-http-0.303.0.tgz#7797316645a1af37aa8f5466593d0a2fb7c1937b"
+  integrity sha512-D5SN7LC04rSjB3DbeBuvnTMwZSItTFB0d2DsQhXtr068i5Ux47oImw67KjMqiEizajsAb+pr2V+7kMhrOFlGlQ==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-metrics" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-metrics" "3.2.0"
 
-"@opentelemetry/exporter-metrics-otlp-proto@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-metrics-otlp-proto/-/exporter-metrics-otlp-proto-0.302.0.tgz#5ba178f72f33bb444229ab291bc413aa9737940c"
-  integrity sha512-VGQFQXef0XSt/PDv1sW96g8o7GQVZVQW8STqvzRe4AJNZnw9FvNpDb6SXCItGH+uH1NajWSPOGUzs2WffGjxUg==
+"@opentelemetry/exporter-metrics-otlp-proto@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-metrics-otlp-proto/-/exporter-metrics-otlp-proto-0.303.0.tgz#a0204e66ae065c7980ea447a0e4922b8d69b1594"
+  integrity sha512-CrEHUeHBkDFADey+sQKr7jl2MAstW7iYpL1HOfjrQxODeGfmW2Q/DhXKDc29vFygSv/d/vCiZYF5n+XtZkdygA==
   dependencies:
-    "@opentelemetry/exporter-metrics-otlp-http" "0.302.0"
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
+    "@opentelemetry/exporter-metrics-otlp-http" "0.303.0"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
 
-"@opentelemetry/exporter-prometheus@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-prometheus/-/exporter-prometheus-0.302.0.tgz#e3079e014a60815444457e06803a463f1c79e425"
-  integrity sha512-L7eLd+K1P1sXZLGq58djszkCr0FnvTnoSTt7UfCQMbTRwJ3zuLrTHJgtLOopTdX8tJ710e74a4PXIfojVEY4YQ==
+"@opentelemetry/exporter-prometheus@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-prometheus/-/exporter-prometheus-0.303.0.tgz#ee26511b755829ba5c43478cf1a2297ee77dee58"
+  integrity sha512-m4PbBN8iOeJOYKp0StV/2zsoi768oBpuN3UZEB0PuxFBmjFbq3Pl2b93OW8C8iXz8oONBhQB0em3scDVL4XG0w==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/resources" "3.1.2"
-    "@opentelemetry/sdk-metrics" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/resources" "3.2.0"
+    "@opentelemetry/sdk-metrics" "3.2.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/exporter-trace-otlp-grpc@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-trace-otlp-grpc/-/exporter-trace-otlp-grpc-0.302.0.tgz#3d203cdfc3a610012dde80902e3ed4ded8a31976"
-  integrity sha512-qPEkzrpJLLjeq4cMYFR5wQqUj2ug6xEtCj4mNPs0KYtTgNFwFuE89qedc6uAILeHEcluXcquT87d8doHJGNs0w==
+"@opentelemetry/exporter-trace-otlp-grpc@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-trace-otlp-grpc/-/exporter-trace-otlp-grpc-0.303.0.tgz#85a265239214ec6e2559f6bf4a65a9aed2256730"
+  integrity sha512-phpwy+AvD1/S5ueqtMUS7iK88/OtGIRxVKUVGrUFjMpebCc6hSK0/Y6k1iYQX1fNS7C8C537dk18iYn/TRCaZQ==
   dependencies:
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-grpc-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-trace" "3.1.2"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-grpc-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-trace" "3.2.0"
 
-"@opentelemetry/exporter-trace-otlp-http@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-trace-otlp-http/-/exporter-trace-otlp-http-0.302.0.tgz#6b7436975fcdc3da569480ef6ee3edf177cc62a4"
-  integrity sha512-JIhzcga7ERPg6mi2sV9adK8/QcGitnk8Of7HQMbAnKw4KsDJNOgCtpumSUKKVqbRDsmmGvuKtXVhUh9erdIJWw==
+"@opentelemetry/exporter-trace-otlp-http@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-trace-otlp-http/-/exporter-trace-otlp-http-0.303.0.tgz#ebc01ae8ad70e52dc45941e5fa982500e9de42fd"
+  integrity sha512-w05aFlzZa08fTfqmRPXK9/5t7ncPsqfpws9r7Hv3JqHHP18hIETszt5lG9nI9ue4C5PLRNEKRKJuJZu67ZX7ow==
   dependencies:
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-trace" "3.1.2"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-trace" "3.2.0"
 
-"@opentelemetry/exporter-trace-otlp-proto@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-trace-otlp-proto/-/exporter-trace-otlp-proto-0.302.0.tgz#2e3a05d1a363d3ff02fe65d9b891d7a536150e1a"
-  integrity sha512-/FYekXR/DNP1N+JN4xeZWND/fIbtlgRBwCgdYllmfgM4kBB9gJ94T7cLo//hYOEdh4r1cvFqRhthoIIGsPY0cQ==
+"@opentelemetry/exporter-trace-otlp-proto@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-trace-otlp-proto/-/exporter-trace-otlp-proto-0.303.0.tgz#a0b6dc4129c7826d798b361381fc9f7355dc7dfa"
+  integrity sha512-Vk53A9OMZSViPiFkODw7kiLL8qx/dzEi8zGDmwKQz6NgMaR4nNaviweq8yuHbB2LK4PvAPStulgJBS4D6LSpGg==
   dependencies:
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
-    "@opentelemetry/sdk-trace" "3.1.2"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
+    "@opentelemetry/sdk-trace" "3.2.0"
 
-"@opentelemetry/exporter-zipkin@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-zipkin/-/exporter-zipkin-3.1.2.tgz#acd3cfb862c03df91970308e2ff99e0ce5f618ef"
-  integrity sha512-9onISOIb37HaqqbuiUSxH6X4uq82k7L9iY0jmEQQxtVpVjkbDvfa86VtqavdaKUPkY/aii/CUKcqDpHeAObLJQ==
+"@opentelemetry/exporter-zipkin@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-zipkin/-/exporter-zipkin-3.2.0.tgz#8d4a3ac0431e1fb9df0ff6a3efba601f8494d4e0"
+  integrity sha512-PJ/9r28gfvIIm2vqdXEQYSipMrVgmDLk7ic5dx21YtmIhzoZMw6p6ZmSsikm141cvVXSwGKJ5U26ues7ptt3bQ==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/sdk-trace" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/sdk-trace" "3.2.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/instrumentation-dns@^0.69.1":
-  version "0.69.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation-dns/-/instrumentation-dns-0.69.1.tgz#8b41c3619551cf2b4abfda0011347a109468be9f"
-  integrity sha512-Nx9xq50FHWr0iPskA5KPs1uNvOiLAkP0+yBhzWMUxnlT9Fs3KM2gH1tV4EQLnmk3fUJyzDOW8pKA9sBCP5bAkQ==
+"@opentelemetry/instrumentation-dns@^0.70.0":
+  version "0.70.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation-dns/-/instrumentation-dns-0.70.0.tgz#a4fcfb25bb80ea31c9d44d1de93401925fccfdab"
+  integrity sha512-rxJ3XIgibbNGGaACUMbPBVpFbyrLAwB8ornDESCrRSYGl8kyT++LBuFzxXeuAZg50xsdYz4zBmsexaOXq6LoNA==
   dependencies:
-    "@opentelemetry/instrumentation" "^0.302.0"
+    "@opentelemetry/instrumentation" "^0.303.0"
 
-"@opentelemetry/instrumentation-net@^0.70.1":
-  version "0.70.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation-net/-/instrumentation-net-0.70.1.tgz#9a1afecb0b5efe44a12827d7ae6355e5a203407e"
-  integrity sha512-J1uHN708CBHa+mk+A7bdh7F9t1S1g0iYcApFYvU2N8gX4k5XRa/ALTcUEVGSEG2B2Xu0efDpyabTIhCpsuIPwQ==
+"@opentelemetry/instrumentation-net@^0.71.0":
+  version "0.71.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation-net/-/instrumentation-net-0.71.0.tgz#a3023d84da15319fcc13c07778d9217f57298ec4"
+  integrity sha512-KV/VJTd+AhAGCVQfwDcbmoZ+/qrpEgA/rleUFbfJ/UrGDbKnxhTG6x+SLM4y/dAuLb/HB0du4Ar/JWYZTZYH3Q==
   dependencies:
-    "@opentelemetry/instrumentation" "^0.302.0"
+    "@opentelemetry/instrumentation" "^0.303.0"
     "@opentelemetry/semantic-conventions" "^1.33.0"
 
-"@opentelemetry/instrumentation-undici@^0.36.1":
-  version "0.36.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation-undici/-/instrumentation-undici-0.36.1.tgz#05ce4da186d2f931b72a99f9fdf85ebc9c875388"
-  integrity sha512-lC+JTfch7xmqPyak3x7bZ+rUUucmtPyN4cRKTyFhiUWLn5L68h8huSKLlriDj6A8u3lYoFZeKi5ECwJk+TIx3Q==
+"@opentelemetry/instrumentation-undici@^0.37.0":
+  version "0.37.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation-undici/-/instrumentation-undici-0.37.0.tgz#d8c9b14f784ef6b487f6ccd2fd0dc17664b7d631"
+  integrity sha512-R35PNdwhKkpiarA4AgomIRxeYKLSo0ACvXGhQa1AjGs1PhN2RvpsfsrhiXSXchQRftwXI1ayWgCNIAqW/Q/y5w==
   dependencies:
+    "@opentelemetry/api-config" "^0.303.0"
     "@opentelemetry/core" "^3.0.0"
-    "@opentelemetry/instrumentation" "^0.302.0"
+    "@opentelemetry/instrumentation" "^0.303.0"
     "@opentelemetry/semantic-conventions" "^1.24.0"
 
-"@opentelemetry/instrumentation@0.302.0", "@opentelemetry/instrumentation@^0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation/-/instrumentation-0.302.0.tgz#60af49190a22149ae70304195f41a36600fb722d"
-  integrity sha512-O0pLYfhVeFakXHMOmaoATv1y6DYAh/mblWbhlJVx4F2rqmBgYJp/cmzi7jaWp3i+2WSLfEJmY4cN0OL9lmSCBw==
+"@opentelemetry/instrumentation@0.303.0", "@opentelemetry/instrumentation@^0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/instrumentation/-/instrumentation-0.303.0.tgz#179fba241458162a557ce7ec64a57e72e4253891"
+  integrity sha512-BTCCgUDsRu9qwlnHUci2sqgfijGenAMbWCH0lbekfHZWj22Gor2ijXy2IJhBf7Bb0M11XCRoGbfOuVAEwVuMHA==
   dependencies:
-    "@opentelemetry/api-config" "0.302.0"
+    "@opentelemetry/api-config" "0.303.0"
     import-in-the-middle "^3.0.0"
     require-in-the-middle "^8.0.0"
 
-"@opentelemetry/otlp-exporter-base@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/otlp-exporter-base/-/otlp-exporter-base-0.302.0.tgz#c41d1bee5e39994a00ce4ee6e7b7d1749a576cb0"
-  integrity sha512-gZhzzeTkN5wc1yPclYCoRcPkqN9ro9ZBP/2GzfVSX3OR5LqmqurnfGCOPLiaPEPxQc3RkMlBQ8vhgDmhVT9SHA==
+"@opentelemetry/otlp-exporter-base@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/otlp-exporter-base/-/otlp-exporter-base-0.303.0.tgz#0599285eae9bd310c3d2d239a24974edcaacc0bf"
+  integrity sha512-K/gTSRau7NC3H7FTg0aY1mRNTMdwwhZtvoUCkDS2jv7EltRkDIrQHEfx3LRwZIOgvUQxXZEHGvbkWJKp7oLaoQ==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/otlp-transformer" "0.302.0"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
 
-"@opentelemetry/otlp-grpc-exporter-base@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/otlp-grpc-exporter-base/-/otlp-grpc-exporter-base-0.302.0.tgz#c71adf258b5eaafa86d6f05bf7534ac8b6b45417"
-  integrity sha512-P2H+pergCYl860JCs/5EIxPbCwwF9jyFeIAZqE/TgG9NzxBShmDRNBUwMWqVxk/0qgN/3UaQ+cyGewFCnM/VMw==
+"@opentelemetry/otlp-grpc-exporter-base@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/otlp-grpc-exporter-base/-/otlp-grpc-exporter-base-0.303.0.tgz#c66f5df5dc73edc04da51d05e7fbcbd0b3d2777b"
+  integrity sha512-dqBotOun+VZVThMno4Cj5TeDHDbyXYWNa1dGm4ICBZJIooSjjubbdfW+yoLLSlAtiVXIuQTRlLen4llN1UI4pQ==
   dependencies:
     "@grpc/grpc-js" "^1.14.5"
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-transformer" "0.302.0"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-transformer" "0.303.0"
 
-"@opentelemetry/otlp-transformer@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/otlp-transformer/-/otlp-transformer-0.302.0.tgz#4479d1ee8a888841ff3880d1b9f368934211db71"
-  integrity sha512-xla6PaPPlqqAGeHWv7c+J1Rk94fgaXynBTbDLnahzoVknyJO12wZ3Kd31+9qHkhefv+bZxjuwOwUFVFutfUPKw==
+"@opentelemetry/otlp-transformer@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/otlp-transformer/-/otlp-transformer-0.303.0.tgz#f9ca211474b9246c75248dd2abe4f1c1144f85f7"
+  integrity sha512-K+U69Hqx0dzgWo7Y1UhE3Y2W3JFAhO2kw++0eHcMMQNBBtooVf5RrvbwWfIrQV5iPitEQEBkp87eTMFz8bBwlA==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/resources" "3.1.2"
-    "@opentelemetry/sdk-logs" "3.1.2"
-    "@opentelemetry/sdk-metrics" "3.1.2"
-    "@opentelemetry/sdk-trace" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/resources" "3.2.0"
+    "@opentelemetry/sdk-logs" "3.2.0"
+    "@opentelemetry/sdk-metrics" "3.2.0"
+    "@opentelemetry/sdk-trace" "3.2.0"
 
-"@opentelemetry/propagator-b3@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/propagator-b3/-/propagator-b3-3.1.2.tgz#0a22cede5566b71294849ed936a1883cbd733f10"
-  integrity sha512-+D3cxLi3SiBc3PokZ+qiZxW6WI3wm4/UjQRpELmyNmjER4jvtIDO1zsR3mHFRkyC8WuYrpWquYI5mpyRq4/fTw==
+"@opentelemetry/propagator-b3@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/propagator-b3/-/propagator-b3-3.2.0.tgz#8064386070dba866aa53b0e9fc8d8b28a9bc701e"
+  integrity sha512-tPsswTLrvqWNGG+YHEBf7BeOFmWijQaeWvPeL5tG2WZzgWB62UqjT+wJJcxKK1IYjsd4Y3NHi0JB6Rzih67PEw==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
 
 "@opentelemetry/resources@2.12.0":
   version "2.12.0"
@@ -1412,15 +1407,7 @@
     "@opentelemetry/core" "2.12.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/resources@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/resources/-/resources-3.1.2.tgz#95a6a6252f857187801d99d5ff22f87a43cf9163"
-  integrity sha512-/ac9vd4ociBgZmFSJp/p6E5FR3FAf2/q0wHpybVZnw7o6Xm4HVNh83HUxvq8LzDftqREtMO8bkyl3bou6Hayiw==
-  dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/semantic-conventions" "^1.29.0"
-
-"@opentelemetry/resources@^3.1.2":
+"@opentelemetry/resources@3.2.0", "@opentelemetry/resources@^3.1.2":
   version "3.2.0"
   resolved "https://registry.yarnpkg.com/@opentelemetry/resources/-/resources-3.2.0.tgz#b663e2d7498d4ae752fac5207b5276b4b00d513f"
   integrity sha512-eMWIdtAd3Yu41Tk+a4dUJT8lq9jkfNZcvDPyml2cuwKDUUNUdlHeuGwX/TnEH7dxpfagHgideFrLK2D0ly+rEg==
@@ -1428,60 +1415,60 @@
     "@opentelemetry/core" "3.2.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/sdk-config@0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-config/-/sdk-config-0.302.0.tgz#e415d52b687980a73f1abb3edad4d5a7d301b7fe"
-  integrity sha512-TxAIpXQk5Szc8FAfoHky5vpM7DO9P/FdJYy5tIALFyIp3Kf8OwUx1HfHdyiBsC9f1MNJLTGASHzkwDuVdRS7mg==
+"@opentelemetry/sdk-config@0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-config/-/sdk-config-0.303.0.tgz#443eccb6449d38846a38c61551a1671b0e68f7fc"
+  integrity sha512-wVo8FB8sgYJfhyfrj951x8Xe7T3Ei4acpQrpDwlETwxnTBx63KGw0+nFQlGLNbwztM89cWkkAh6kW8YueVGWyw==
   dependencies:
-    "@opentelemetry/api-config" "0.302.0"
-    "@opentelemetry/core" "3.1.2"
+    "@opentelemetry/api-config" "0.303.0"
+    "@opentelemetry/core" "3.2.0"
     yaml "^2.8.3"
 
-"@opentelemetry/sdk-logs@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-logs/-/sdk-logs-3.1.2.tgz#b160122f9a0188ea72eff8220ec6b2a5d9ac51b1"
-  integrity sha512-7v4vYf/zjc/FH42IhkDoc+cEkAGkkH+40TqOwPoA7zmWxYHFTXe4ForjdiI4jHT84SKoeIOhHLOh2HRVMhs2Ug==
+"@opentelemetry/sdk-logs@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-logs/-/sdk-logs-3.2.0.tgz#2ac026151cd9aee9a6788c8e86948676848a134b"
+  integrity sha512-bo2Z99Bpefm8m5h78kitE0LwM1wSvasZYBwteeVgLOyjIbmvrraKxOmDzd8eLa9lgEwH3n374MK/gBFeKUowdQ==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/resources" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/resources" "3.2.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/sdk-metrics@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-metrics/-/sdk-metrics-3.1.2.tgz#df1d5c9af1869f4e421327726e16101276df652b"
-  integrity sha512-YtvERiB1MNAU3KXe0f5MEW1ShaVZz4avY8ugM0Tp2BQQ1H1MCMLy4cPmCig48mCsArrsxDxKkASZAw+vTHkGxQ==
+"@opentelemetry/sdk-metrics@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-metrics/-/sdk-metrics-3.2.0.tgz#8bc098e22ed9c057fea288bbacc8c3cf3c58da22"
+  integrity sha512-dHwuqtMX6F+4FyaZ0PFuaD6NLWQICMb5bCxc4lq5y3Ho++NkK0+Do1NjPMh/ZzsBSJf5x9Y1rOmU2JiM2Gj3dQ==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/resources" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/resources" "3.2.0"
 
-"@opentelemetry/sdk-node@^0.302.0":
-  version "0.302.0"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-node/-/sdk-node-0.302.0.tgz#d95a8ff3c2522d5a66153b659487d89fba631eb2"
-  integrity sha512-miSmRqTm7mp9PiAo6eIM02D/p+OHxbqTi9NTbaSgyMpb9ixoWJKMGaXjcppFHy89y+6H7yAQIXY+uqivwdlWJg==
+"@opentelemetry/sdk-node@^0.303.0":
+  version "0.303.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-node/-/sdk-node-0.303.0.tgz#61bb194170510da6a0e62ac6b39930998b5c4dc8"
+  integrity sha512-kLtb8d4/dz1PG1jGJMg7S1suFwtgkGuMeHNea0dki6SNG9CFzEJfAw4mYp137Jp8wNit1pV7nsSAqZ/Xi6E9zg==
   dependencies:
-    "@opentelemetry/api-config" "0.302.0"
-    "@opentelemetry/context-async-hooks" "3.1.2"
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/exporter-logs-otlp-grpc" "0.302.0"
-    "@opentelemetry/exporter-logs-otlp-http" "0.302.0"
-    "@opentelemetry/exporter-logs-otlp-proto" "0.302.0"
-    "@opentelemetry/exporter-metrics-otlp-grpc" "0.302.0"
-    "@opentelemetry/exporter-metrics-otlp-http" "0.302.0"
-    "@opentelemetry/exporter-metrics-otlp-proto" "0.302.0"
-    "@opentelemetry/exporter-prometheus" "0.302.0"
-    "@opentelemetry/exporter-trace-otlp-grpc" "0.302.0"
-    "@opentelemetry/exporter-trace-otlp-http" "0.302.0"
-    "@opentelemetry/exporter-trace-otlp-proto" "0.302.0"
-    "@opentelemetry/exporter-zipkin" "3.1.2"
-    "@opentelemetry/instrumentation" "0.302.0"
-    "@opentelemetry/otlp-exporter-base" "0.302.0"
-    "@opentelemetry/otlp-grpc-exporter-base" "0.302.0"
-    "@opentelemetry/propagator-b3" "3.1.2"
-    "@opentelemetry/resources" "3.1.2"
-    "@opentelemetry/sdk-config" "0.302.0"
-    "@opentelemetry/sdk-logs" "3.1.2"
-    "@opentelemetry/sdk-metrics" "3.1.2"
-    "@opentelemetry/sdk-trace" "3.1.2"
+    "@opentelemetry/api-config" "0.303.0"
+    "@opentelemetry/context-async-hooks" "3.2.0"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/exporter-logs-otlp-grpc" "0.303.0"
+    "@opentelemetry/exporter-logs-otlp-http" "0.303.0"
+    "@opentelemetry/exporter-logs-otlp-proto" "0.303.0"
+    "@opentelemetry/exporter-metrics-otlp-grpc" "0.303.0"
+    "@opentelemetry/exporter-metrics-otlp-http" "0.303.0"
+    "@opentelemetry/exporter-metrics-otlp-proto" "0.303.0"
+    "@opentelemetry/exporter-prometheus" "0.303.0"
+    "@opentelemetry/exporter-trace-otlp-grpc" "0.303.0"
+    "@opentelemetry/exporter-trace-otlp-http" "0.303.0"
+    "@opentelemetry/exporter-trace-otlp-proto" "0.303.0"
+    "@opentelemetry/exporter-zipkin" "3.2.0"
+    "@opentelemetry/instrumentation" "0.303.0"
+    "@opentelemetry/otlp-exporter-base" "0.303.0"
+    "@opentelemetry/otlp-grpc-exporter-base" "0.303.0"
+    "@opentelemetry/propagator-b3" "3.2.0"
+    "@opentelemetry/resources" "3.2.0"
+    "@opentelemetry/sdk-config" "0.303.0"
+    "@opentelemetry/sdk-logs" "3.2.0"
+    "@opentelemetry/sdk-metrics" "3.2.0"
+    "@opentelemetry/sdk-trace" "3.2.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/sdk-trace-base@2.12.0":
@@ -1512,13 +1499,13 @@
     "@opentelemetry/resources" "2.12.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/sdk-trace@3.1.2":
-  version "3.1.2"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-trace/-/sdk-trace-3.1.2.tgz#d74675be7018c92cd56fac56728bdb705daffa83"
-  integrity sha512-zRZ9ECT3aZnBlVW9cuvnHJzs1Vl6nMT3PeeJLzRapCrOJ/Y/MPkkSV0FYu/P3mXSmtf8MSWTxUiwLPppCiJscg==
+"@opentelemetry/sdk-trace@3.2.0":
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-trace/-/sdk-trace-3.2.0.tgz#8eedda6f2b21ac7238df9bda6dfb9a42f887cef3"
+  integrity sha512-l8haEKX6004e121EPakzaiifhpvhU0skl4/HMh+8BNfN1AWuswSZXMgFLXdjEvAbDnqrwMAKbDD1oRPlEp86NA==
   dependencies:
-    "@opentelemetry/core" "3.1.2"
-    "@opentelemetry/resources" "3.1.2"
+    "@opentelemetry/core" "3.2.0"
+    "@opentelemetry/resources" "3.2.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/semantic-conventions@^1.24.0", "@opentelemetry/semantic-conventions@^1.29.0", "@opentelemetry/semantic-conventions@^1.33.0":
