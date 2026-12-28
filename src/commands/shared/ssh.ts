@@ -232,7 +232,7 @@ export const provisionRequest = async (
     return;
   }
 
-  const { id, isPreexisting } = response;
+  const { id, isPreexisting, grantId } = response;
 
   const message = isPreexisting
     ? "Existing access found.  Connecting to instance."
@@ -246,11 +246,35 @@ export const provisionRequest = async (
   if (!result) process.exit(1);
 
   return {
-    requestId: id,
-    provisionedRequest: response.request,
+    requestId: grantId ?? id,
+    provisionedRequest: toGrantedRequest(response.request, grantId),
     publicKey,
     privateKey,
   };
+};
+
+type RequestWithDelegates = {
+  delegation?: { request: object }[];
+};
+
+/** Returns the request that `grantId` names, which P0 may return inside an access bundle
+ *
+ * A `grantId` is the request's ID, followed for a delegate by `/` and its dotted indexes.
+ */
+const toGrantedRequest = (
+  request: PermissionRequest<PluginSshRequest>,
+  grantId: string | undefined
+): PermissionRequest<PluginSshRequest> => {
+  const indexes = grantId?.split("/")[1]?.split(".") ?? [];
+  let delegate: object = request;
+  for (const index of indexes) {
+    const next = (delegate as RequestWithDelegates).delegation?.[Number(index)];
+    if (!next) {
+      throw `Couldn't find your SSH access in the returned request. ${getContactMessage()}`;
+    }
+    delegate = next.request;
+  }
+  return { ...request, ...delegate };
 };
 
 const pluginToCliRequest = async (

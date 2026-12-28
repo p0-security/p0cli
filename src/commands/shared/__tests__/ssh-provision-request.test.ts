@@ -135,4 +135,52 @@ describe("provisionRequest", () => {
       expect(mockInnerRequest).not.toHaveBeenCalled();
     }
   );
+
+  describe("when P0 returns an access bundle", () => {
+    const session = {
+      type: "ssh",
+      access: "session",
+      permission: { provider: "gcloud", destination: "my-instance" },
+      generated: { linuxUserName: "user" },
+    };
+    const bundleResponse = (...delegates: object[]) => ({
+      ...MOCK_RESPONSE,
+      isPreexisting: true,
+      grantId: "request-123/1",
+      request: {
+        ...MOCK_RESPONSE.request,
+        type: "bundle",
+        permission: { bundleId: "b" },
+        delegation: delegates.map((request) => ({ key: "ssh", request })),
+      },
+    });
+
+    it("should use the delegate that grantId names", async () => {
+      mockInnerRequest.mockResolvedValue(
+        bundleResponse(
+          // Same name, another project: only `grantId` tells them apart
+          { ...session, generated: { linuxUserName: "other" } },
+          session
+        )
+      );
+
+      const result = await provisionRequest(mockAuthn, baseArgs, "my-instance");
+
+      expect(result?.requestId).toBe("request-123/1");
+      expect(result?.provisionedRequest).toMatchObject({
+        type: "ssh",
+        status: "DONE",
+        permission: session.permission,
+        generated: session.generated,
+      });
+    });
+
+    it("should fail when the named delegate is missing", async () => {
+      mockInnerRequest.mockResolvedValue(bundleResponse());
+
+      await expect(
+        provisionRequest(mockAuthn, baseArgs, "my-instance")
+      ).rejects.toMatch(/Couldn't find your SSH access/);
+    });
+  });
 });
