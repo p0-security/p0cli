@@ -43,7 +43,7 @@
     "ini": "^7.0.0",
     "inquirer": "^9.2.15",
     "lodash": "^4.17.21",
-    "open": "^8.4.0",
+    "open": "^11.0.4",
     "pkce-challenge": "^5.0.0",
     "pluralize": "^8.0.0",
     "semver": "^7.6.0",
